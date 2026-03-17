@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTK WC — mtk-toast</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="mtk-wc.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+</head>
+<body>
+<div class="demo-wrap">
+  <h1 class="demo-title">mtk-toast</h1>
+  <p class="demo-desc">Dynamic toasts fired via the <code>.fire()</code> method. Auto-dismiss after 4 s. Renders in a fixed corner container.</p>
+
+<div class="demo-section">
+  <div class="demo-section__label">Click to fire toasts</div>
+  <div class="demo-block"><mtk-toast id="toast-demo"></mtk-toast>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<mtk-toast id="toast-demo"></mtk-toast>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = `const toastEl = document.getElementById('toast-demo');
+
+// Simple API
+toastEl.fire({ title: 'Success', message: 'Saved!', variant: 'success' });
+
+// With custom delay (0 = sticky)
+toastEl.fire({ title: 'Info', message: 'No timeout.', variant: 'info', delay: 0 });`.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="mtk-wc.js"></script>
+
+<div class="mtk-source-viewer">
+  <div class="mtk-source-viewer__bar">
+    <span class="mtk-source-viewer__label">Source</span>
+    <div class="mtk-source-viewer__tabs">
+      <button class="mtk-source-viewer__tab active" data-tab="html">HTML</button>
+      <button class="mtk-source-viewer__tab" data-tab="js">JS</button>
+    </div>
+    <button class="mtk-source-viewer__copy">Copy</button>
+  </div>
+  <div class="mtk-source-viewer__pane active" data-pane="html">
+    <pre class="language-markup" style="margin:0"><code class="language-markup" id="sv-html-code"></code></pre>
+  </div>
+  <div class="mtk-source-viewer__pane" data-pane="js">
+    <pre class="language-javascript" style="margin:0"><code class="language-javascript" id="sv-js-code"></code></pre>
+  </div>
+</div>
+<script>
+(function(){
+  const tabs=document.querySelectorAll('.mtk-source-viewer__tab');
+  const panes=document.querySelectorAll('.mtk-source-viewer__pane');
+  const copyBtn=document.querySelector('.mtk-source-viewer__copy');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      panes.forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.mtk-source-viewer__pane[data-pane="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+  copyBtn.addEventListener('click',()=>{
+    const code=document.querySelector('.mtk-source-viewer__pane.active code');
+    navigator.clipboard.writeText(code.textContent).then(()=>{
+      copyBtn.textContent='Copied ✓'; copyBtn.classList.add('copied');
+      setTimeout(()=>{copyBtn.textContent='Copy';copyBtn.classList.remove('copied');},2000);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

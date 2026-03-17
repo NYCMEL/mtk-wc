@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTK WC — mtk-list-group</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="mtk-wc.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+</head>
+<body>
+<div class="demo-wrap">
+  <h1 class="demo-title">mtk-list-group</h1>
+  <p class="demo-desc">A selectable list group rendered from JSON. Supports badges, icons, variants, flush mode, and numbered style.</p>
+
+<div class="demo-section">
+  <div class="demo-section__label">With badges and context</div>
+  <div class="demo-block"><mtk-list-group items="[{&quot;label&quot;: &quot;Invoice #1024&quot;, &quot;sub&quot;: &quot;Due Jan 15 \u00b7 $1,200.00&quot;, &quot;badge&quot;: &quot;Active&quot;, &quot;icon&quot;: &quot;\ud83d\udcc4&quot;, &quot;action&quot;: true}, {&quot;label&quot;: &quot;Invoice #1025&quot;, &quot;sub&quot;: &quot;Due Feb 01 \u00b7 $850.00&quot;, &quot;badge&quot;: &quot;Overdue&quot;, &quot;icon&quot;: &quot;\ud83d\udcc4&quot;, &quot;action&quot;: true, &quot;variant&quot;: &quot;danger&quot;}, {&quot;label&quot;: &quot;Invoice #1026&quot;, &quot;sub&quot;: &quot;Due Feb 15 \u00b7 $3,400.00&quot;, &quot;icon&quot;: &quot;\ud83d\udcc4&quot;, &quot;action&quot;: true}, {&quot;label&quot;: &quot;Invoice #1027&quot;, &quot;sub&quot;: &quot;Archived \u00b7 $2,100.00&quot;, &quot;icon&quot;: &quot;\ud83d\udce6&quot;, &quot;action&quot;: true, &quot;disabled&quot;: true}]"></mtk-list-group>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<mtk-list-group items="[{&quot;label&quot;: &quot;Invoice #1024&quot;, &quot;sub&quot;: &quot;Due Jan 15 \u00b7 $1,200.00&quot;, &quot;badge&quot;: &quot;Active&quot;, &quot;icon&quot;: &quot;\ud83d\udcc4&quot;, &quot;action&quot;: true}, {&quot;label&quot;: &quot;Invoice #1025&quot;, &quot;sub&quot;: &quot;Due Feb 01 \u00b7 $850.00&quot;, &quot;badge&quot;: &quot;Overdue&quot;, &quot;icon&quot;: &quot;\ud83d\udcc4&quot;, &quot;action&quot;: true, &quot;variant&quot;: &quot;danger&quot;}, {&quot;label&quot;: &quot;Invoice #1026&quot;, &quot;sub&quot;: &quot;Due Feb 15 \u00b7 $3,400.00&quot;, &quot;icon&quot;: &quot;\ud83d\udcc4&quot;, &quot;action&quot;: true}, {&quot;label&quot;: &quot;Invoice #1027&quot;, &quot;sub&quot;: &quot;Archived \u00b7 $2,100.00&quot;, &quot;icon&quot;: &quot;\ud83d\udce6&quot;, &quot;action&quot;: true, &quot;disabled&quot;: true}]"></mtk-list-group>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+
+<div class="demo-section">
+  <div class="demo-section__label">Numbered + flush</div>
+  <div class="demo-block"><mtk-list-group items="[{&quot;label&quot;: &quot;First item&quot;, &quot;action&quot;: true}, {&quot;label&quot;: &quot;Second item&quot;, &quot;action&quot;: true}, {&quot;label&quot;: &quot;Third item&quot;, &quot;action&quot;: true, &quot;active&quot;: true}, {&quot;label&quot;: &quot;Fourth item&quot;, &quot;action&quot;: true}]" numbered flush></mtk-list-group>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<mtk-list-group items="[{&quot;label&quot;: &quot;First item&quot;, &quot;action&quot;: true}, {&quot;label&quot;: &quot;Second item&quot;, &quot;action&quot;: true}, {&quot;label&quot;: &quot;Third item&quot;, &quot;action&quot;: true, &quot;active&quot;: true}, {&quot;label&quot;: &quot;Fourth item&quot;, &quot;action&quot;: true}]" numbered flush></mtk-list-group>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="mtk-wc.js"></script>
+
+<div class="mtk-source-viewer">
+  <div class="mtk-source-viewer__bar">
+    <span class="mtk-source-viewer__label">Source</span>
+    <div class="mtk-source-viewer__tabs">
+      <button class="mtk-source-viewer__tab active" data-tab="html">HTML</button>
+      <button class="mtk-source-viewer__tab" data-tab="js">JS</button>
+    </div>
+    <button class="mtk-source-viewer__copy">Copy</button>
+  </div>
+  <div class="mtk-source-viewer__pane active" data-pane="html">
+    <pre class="language-markup" style="margin:0"><code class="language-markup" id="sv-html-code"></code></pre>
+  </div>
+  <div class="mtk-source-viewer__pane" data-pane="js">
+    <pre class="language-javascript" style="margin:0"><code class="language-javascript" id="sv-js-code"></code></pre>
+  </div>
+</div>
+<script>
+(function(){
+  const tabs=document.querySelectorAll('.mtk-source-viewer__tab');
+  const panes=document.querySelectorAll('.mtk-source-viewer__pane');
+  const copyBtn=document.querySelector('.mtk-source-viewer__copy');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      panes.forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.mtk-source-viewer__pane[data-pane="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+  copyBtn.addEventListener('click',()=>{
+    const code=document.querySelector('.mtk-source-viewer__pane.active code');
+    navigator.clipboard.writeText(code.textContent).then(()=>{
+      copyBtn.textContent='Copied ✓'; copyBtn.classList.add('copied');
+      setTimeout(()=>{copyBtn.textContent='Copy';copyBtn.classList.remove('copied');},2000);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

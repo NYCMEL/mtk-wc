@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTK WC — mtk-carousel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="mtk-wc.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+</head>
+<body>
+<div class="demo-wrap">
+  <h1 class="demo-title">mtk-carousel</h1>
+  <p class="demo-desc">A Bootstrap carousel rendered as a Custom Element from a JSON <code>slides</code> attribute.</p>
+
+<div class="demo-section">
+  <div class="demo-section__label">Default carousel</div>
+  <div class="demo-block"><mtk-carousel id="car-demo" slides="[{&quot;title&quot;: &quot;Slide One&quot;, &quot;text&quot;: &quot;Innovate with speed and confidence&quot;, &quot;emoji&quot;: &quot;\ud83d\ude80&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#e8f4ff,#d3e8fd)&quot;}, {&quot;title&quot;: &quot;Slide Two&quot;, &quot;text&quot;: &quot;Build sustainable solutions&quot;, &quot;emoji&quot;: &quot;\ud83c\udf31&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#edfbf0,#d5f5e3)&quot;}, {&quot;title&quot;: &quot;Slide Three&quot;, &quot;text&quot;: &quot;Ideas that make a difference&quot;, &quot;emoji&quot;: &quot;\ud83d\udca1&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#fff8ec,#fce8cc)&quot;}, {&quot;title&quot;: &quot;Slide Four&quot;, &quot;text&quot;: &quot;Connect teams around the world&quot;, &quot;emoji&quot;: &quot;\ud83c\udf0d&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#f5e8ff,#ede0f5)&quot;}]"></mtk-carousel>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<mtk-carousel slides="[{&quot;title&quot;: &quot;Slide One&quot;, &quot;text&quot;: &quot;Innovate with speed and confidence&quot;, &quot;emoji&quot;: &quot;\ud83d\ude80&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#e8f4ff,#d3e8fd)&quot;}, {&quot;title&quot;: &quot;Slide Two&quot;, &quot;text&quot;: &quot;Build sustainable solutions&quot;, &quot;emoji&quot;: &quot;\ud83c\udf31&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#edfbf0,#d5f5e3)&quot;}, {&quot;title&quot;: &quot;Slide Three&quot;, &quot;text&quot;: &quot;Ideas that make a difference&quot;, &quot;emoji&quot;: &quot;\ud83d\udca1&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#fff8ec,#fce8cc)&quot;}, {&quot;title&quot;: &quot;Slide Four&quot;, &quot;text&quot;: &quot;Connect teams around the world&quot;, &quot;emoji&quot;: &quot;\ud83c\udf0d&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#f5e8ff,#ede0f5)&quot;}]"></mtk-carousel>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = `// Listen for slide changes
+document.getElementById('car-demo').addEventListener('mtk-slide', e => {
+  console.log('Slid to', e.detail.to);
+});`.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+
+<div class="demo-section">
+  <div class="demo-section__label">No controls</div>
+  <div class="demo-block"><mtk-carousel slides="[{&quot;title&quot;: &quot;Slide One&quot;, &quot;text&quot;: &quot;Innovate with speed and confidence&quot;, &quot;emoji&quot;: &quot;\ud83d\ude80&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#e8f4ff,#d3e8fd)&quot;}, {&quot;title&quot;: &quot;Slide Two&quot;, &quot;text&quot;: &quot;Build sustainable solutions&quot;, &quot;emoji&quot;: &quot;\ud83c\udf31&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#edfbf0,#d5f5e3)&quot;}, {&quot;title&quot;: &quot;Slide Three&quot;, &quot;text&quot;: &quot;Ideas that make a difference&quot;, &quot;emoji&quot;: &quot;\ud83d\udca1&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#fff8ec,#fce8cc)&quot;}, {&quot;title&quot;: &quot;Slide Four&quot;, &quot;text&quot;: &quot;Connect teams around the world&quot;, &quot;emoji&quot;: &quot;\ud83c\udf0d&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#f5e8ff,#ede0f5)&quot;}]" no-controls interval="2000"></mtk-carousel>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<mtk-carousel slides="[{&quot;title&quot;: &quot;Slide One&quot;, &quot;text&quot;: &quot;Innovate with speed and confidence&quot;, &quot;emoji&quot;: &quot;\ud83d\ude80&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#e8f4ff,#d3e8fd)&quot;}, {&quot;title&quot;: &quot;Slide Two&quot;, &quot;text&quot;: &quot;Build sustainable solutions&quot;, &quot;emoji&quot;: &quot;\ud83c\udf31&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#edfbf0,#d5f5e3)&quot;}, {&quot;title&quot;: &quot;Slide Three&quot;, &quot;text&quot;: &quot;Ideas that make a difference&quot;, &quot;emoji&quot;: &quot;\ud83d\udca1&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#fff8ec,#fce8cc)&quot;}, {&quot;title&quot;: &quot;Slide Four&quot;, &quot;text&quot;: &quot;Connect teams around the world&quot;, &quot;emoji&quot;: &quot;\ud83c\udf0d&quot;, &quot;bg&quot;: &quot;linear-gradient(135deg,#f5e8ff,#ede0f5)&quot;}]" no-controls interval="2000"></mtk-carousel>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="mtk-wc.js"></script>
+
+<div class="mtk-source-viewer">
+  <div class="mtk-source-viewer__bar">
+    <span class="mtk-source-viewer__label">Source</span>
+    <div class="mtk-source-viewer__tabs">
+      <button class="mtk-source-viewer__tab active" data-tab="html">HTML</button>
+      <button class="mtk-source-viewer__tab" data-tab="js">JS</button>
+    </div>
+    <button class="mtk-source-viewer__copy">Copy</button>
+  </div>
+  <div class="mtk-source-viewer__pane active" data-pane="html">
+    <pre class="language-markup" style="margin:0"><code class="language-markup" id="sv-html-code"></code></pre>
+  </div>
+  <div class="mtk-source-viewer__pane" data-pane="js">
+    <pre class="language-javascript" style="margin:0"><code class="language-javascript" id="sv-js-code"></code></pre>
+  </div>
+</div>
+<script>
+(function(){
+  const tabs=document.querySelectorAll('.mtk-source-viewer__tab');
+  const panes=document.querySelectorAll('.mtk-source-viewer__pane');
+  const copyBtn=document.querySelector('.mtk-source-viewer__copy');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      panes.forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.mtk-source-viewer__pane[data-pane="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+  copyBtn.addEventListener('click',()=>{
+    const code=document.querySelector('.mtk-source-viewer__pane.active code');
+    navigator.clipboard.writeText(code.textContent).then(()=>{
+      copyBtn.textContent='Copied ✓'; copyBtn.classList.add('copied');
+      setTimeout(()=>{copyBtn.textContent='Copy';copyBtn.classList.remove('copied');},2000);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

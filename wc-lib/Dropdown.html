@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTK WC — mtk-dropdown</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="mtk-wc.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+</head>
+<body>
+<div class="demo-wrap">
+  <h1 class="demo-title">mtk-dropdown</h1>
+  <p class="demo-desc">A Custom Element wrapper around Bootstrap's Dropdown. Supports headers, dividers, disabled items, directions, and split buttons.</p>
+
+<div class="demo-section">
+  <div class="demo-section__label">Default dropdown</div>
+  <div class="demo-block"><mtk-dropdown label="Actions" items="[{&quot;label&quot;: &quot;Edit&quot;, &quot;icon&quot;: &quot;\u270f\ufe0f&quot;}, {&quot;label&quot;: &quot;Duplicate&quot;, &quot;icon&quot;: &quot;\ud83d\udccb&quot;}, {&quot;label&quot;: &quot;Export&quot;, &quot;icon&quot;: &quot;\ud83d\udce4&quot;}, &quot;-&quot;, {&quot;label&quot;: &quot;Archive&quot;, &quot;icon&quot;: &quot;\ud83d\udce6&quot;}, &quot;-&quot;, {&quot;label&quot;: &quot;Delete&quot;, &quot;icon&quot;: &quot;\ud83d\uddd1\ufe0f&quot;}]" variant="secondary"></mtk-dropdown>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<mtk-dropdown label="Actions" items="[{&quot;label&quot;: &quot;Edit&quot;, &quot;icon&quot;: &quot;\u270f\ufe0f&quot;}, {&quot;label&quot;: &quot;Duplicate&quot;, &quot;icon&quot;: &quot;\ud83d\udccb&quot;}, {&quot;label&quot;: &quot;Export&quot;, &quot;icon&quot;: &quot;\ud83d\udce4&quot;}, &quot;-&quot;, {&quot;label&quot;: &quot;Archive&quot;, &quot;icon&quot;: &quot;\ud83d\udce6&quot;}, &quot;-&quot;, {&quot;label&quot;: &quot;Delete&quot;, &quot;icon&quot;: &quot;\ud83d\uddd1\ufe0f&quot;}]" variant="secondary"></mtk-dropdown>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+
+<div class="demo-section">
+  <div class="demo-section__label">Split button</div>
+  <div class="demo-block"><mtk-dropdown label="Save" items="[{&quot;label&quot;: &quot;Edit&quot;, &quot;icon&quot;: &quot;\u270f\ufe0f&quot;}, {&quot;label&quot;: &quot;Duplicate&quot;, &quot;icon&quot;: &quot;\ud83d\udccb&quot;}, {&quot;label&quot;: &quot;Export&quot;, &quot;icon&quot;: &quot;\ud83d\udce4&quot;}, &quot;-&quot;, {&quot;label&quot;: &quot;Archive&quot;, &quot;icon&quot;: &quot;\ud83d\udce6&quot;}, &quot;-&quot;, {&quot;label&quot;: &quot;Delete&quot;, &quot;icon&quot;: &quot;\ud83d\uddd1\ufe0f&quot;}]" variant="primary" split></mtk-dropdown>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<mtk-dropdown label="Save" items="[{&quot;label&quot;: &quot;Edit&quot;, &quot;icon&quot;: &quot;\u270f\ufe0f&quot;}, {&quot;label&quot;: &quot;Duplicate&quot;, &quot;icon&quot;: &quot;\ud83d\udccb&quot;}, {&quot;label&quot;: &quot;Export&quot;, &quot;icon&quot;: &quot;\ud83d\udce4&quot;}, &quot;-&quot;, {&quot;label&quot;: &quot;Archive&quot;, &quot;icon&quot;: &quot;\ud83d\udce6&quot;}, &quot;-&quot;, {&quot;label&quot;: &quot;Delete&quot;, &quot;icon&quot;: &quot;\ud83d\uddd1\ufe0f&quot;}]" variant="primary" split></mtk-dropdown>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+
+<div class="demo-section">
+  <div class="demo-section__label">Directions</div>
+  <div class="demo-block"><div class="demo-row">
+  <mtk-dropdown label="Dropup"   items="[{&quot;label&quot;: &quot;Option A&quot;}, {&quot;label&quot;: &quot;Option B&quot;}, {&quot;label&quot;: &quot;Option C&quot;}, {&quot;label&quot;: &quot;Option D&quot;, &quot;disabled&quot;: true}]" direction="up"   variant="secondary"></mtk-dropdown>
+  <mtk-dropdown label="Dropend"  items="[{&quot;label&quot;: &quot;Option A&quot;}, {&quot;label&quot;: &quot;Option B&quot;}, {&quot;label&quot;: &quot;Option C&quot;}, {&quot;label&quot;: &quot;Option D&quot;, &quot;disabled&quot;: true}]" direction="end"  variant="secondary"></mtk-dropdown>
+  <mtk-dropdown label="Dropstart" items="[{&quot;label&quot;: &quot;Option A&quot;}, {&quot;label&quot;: &quot;Option B&quot;}, {&quot;label&quot;: &quot;Option C&quot;}, {&quot;label&quot;: &quot;Option D&quot;, &quot;disabled&quot;: true}]" direction="start" variant="secondary"></mtk-dropdown>
+</div>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<div class="demo-row">
+  <mtk-dropdown label="Dropup"   items="[{&quot;label&quot;: &quot;Option A&quot;}, {&quot;label&quot;: &quot;Option B&quot;}, {&quot;label&quot;: &quot;Option C&quot;}, {&quot;label&quot;: &quot;Option D&quot;, &quot;disabled&quot;: true}]" direction="up"   variant="secondary"></mtk-dropdown>
+  <mtk-dropdown label="Dropend"  items="[{&quot;label&quot;: &quot;Option A&quot;}, {&quot;label&quot;: &quot;Option B&quot;}, {&quot;label&quot;: &quot;Option C&quot;}, {&quot;label&quot;: &quot;Option D&quot;, &quot;disabled&quot;: true}]" direction="end"  variant="secondary"></mtk-dropdown>
+  <mtk-dropdown label="Dropstart" items="[{&quot;label&quot;: &quot;Option A&quot;}, {&quot;label&quot;: &quot;Option B&quot;}, {&quot;label&quot;: &quot;Option C&quot;}, {&quot;label&quot;: &quot;Option D&quot;, &quot;disabled&quot;: true}]" direction="start" variant="secondary"></mtk-dropdown>
+</div>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="mtk-wc.js"></script>
+
+<div class="mtk-source-viewer">
+  <div class="mtk-source-viewer__bar">
+    <span class="mtk-source-viewer__label">Source</span>
+    <div class="mtk-source-viewer__tabs">
+      <button class="mtk-source-viewer__tab active" data-tab="html">HTML</button>
+      <button class="mtk-source-viewer__tab" data-tab="js">JS</button>
+    </div>
+    <button class="mtk-source-viewer__copy">Copy</button>
+  </div>
+  <div class="mtk-source-viewer__pane active" data-pane="html">
+    <pre class="language-markup" style="margin:0"><code class="language-markup" id="sv-html-code"></code></pre>
+  </div>
+  <div class="mtk-source-viewer__pane" data-pane="js">
+    <pre class="language-javascript" style="margin:0"><code class="language-javascript" id="sv-js-code"></code></pre>
+  </div>
+</div>
+<script>
+(function(){
+  const tabs=document.querySelectorAll('.mtk-source-viewer__tab');
+  const panes=document.querySelectorAll('.mtk-source-viewer__pane');
+  const copyBtn=document.querySelector('.mtk-source-viewer__copy');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      panes.forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.mtk-source-viewer__pane[data-pane="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+  copyBtn.addEventListener('click',()=>{
+    const code=document.querySelector('.mtk-source-viewer__pane.active code');
+    navigator.clipboard.writeText(code.textContent).then(()=>{
+      copyBtn.textContent='Copied ✓'; copyBtn.classList.add('copied');
+      setTimeout(()=>{copyBtn.textContent='Copy';copyBtn.classList.remove('copied');},2000);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

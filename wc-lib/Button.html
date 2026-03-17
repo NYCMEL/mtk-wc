@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTK WC — mtk-button</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="mtk-wc.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+</head>
+<body>
+<div class="demo-wrap">
+  <h1 class="demo-title">mtk-button</h1>
+  <p class="demo-desc">A declarative button Custom Element. Attributes control variant, size, state, and loading. The <code>mtk-click</code> event bubbles.</p>
+
+<div class="demo-section">
+  <div class="demo-section__label">Variants</div>
+  <div class="demo-block"><div class="demo-row">
+  <mtk-button label="Primary"   variant="primary"></mtk-button>
+  <mtk-button label="Secondary" variant="secondary"></mtk-button>
+  <mtk-button label="Success"   variant="success"></mtk-button>
+  <mtk-button label="Danger"    variant="danger"></mtk-button>
+  <mtk-button label="Warning"   variant="warning"></mtk-button>
+  <mtk-button label="Ghost"     variant="primary" outline></mtk-button>
+  <mtk-button label="Link"      variant="link"></mtk-button>
+</div>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<div class="demo-row">
+  <mtk-button label="Primary"   variant="primary"></mtk-button>
+  <mtk-button label="Secondary" variant="secondary"></mtk-button>
+  <mtk-button label="Success"   variant="success"></mtk-button>
+  <mtk-button label="Danger"    variant="danger"></mtk-button>
+  <mtk-button label="Warning"   variant="warning"></mtk-button>
+  <mtk-button label="Ghost"     variant="primary" outline></mtk-button>
+  <mtk-button label="Link"      variant="link"></mtk-button>
+</div>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+
+<div class="demo-section">
+  <div class="demo-section__label">Sizes & states</div>
+  <div class="demo-block"><div class="demo-row align-items-center">
+  <mtk-button label="Small"    variant="primary" size="sm"></mtk-button>
+  <mtk-button label="Medium"   variant="primary"></mtk-button>
+  <mtk-button label="Large"    variant="primary" size="lg"></mtk-button>
+  <mtk-button label="Disabled" variant="primary" disabled></mtk-button>
+  <mtk-button label="Loading"  variant="primary" loading></mtk-button>
+</div>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<div class="demo-row align-items-center">
+  <mtk-button label="Small"    variant="primary" size="sm"></mtk-button>
+  <mtk-button label="Medium"   variant="primary"></mtk-button>
+  <mtk-button label="Large"    variant="primary" size="lg"></mtk-button>
+  <mtk-button label="Disabled" variant="primary" disabled></mtk-button>
+  <mtk-button label="Loading"  variant="primary" loading></mtk-button>
+</div>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+
+<div class="demo-section">
+  <div class="demo-section__label">With icons</div>
+  <div class="demo-block"><div class="demo-row">
+  <mtk-button label="Download" icon="⬇️" variant="primary"></mtk-button>
+  <mtk-button label="Delete"   icon="🗑️" variant="danger"></mtk-button>
+  <mtk-button label="Settings" icon="⚙️" variant="secondary"></mtk-button>
+  <mtk-button label="Approve"  icon="✓"  variant="success"></mtk-button>
+</div>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<mtk-button label="Download" icon="⬇️" variant="primary"></mtk-button>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = `document.querySelector('mtk-button').addEventListener('mtk-click', e => {
+  console.log('clicked:', e.detail);
+});`.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="mtk-wc.js"></script>
+
+<div class="mtk-source-viewer">
+  <div class="mtk-source-viewer__bar">
+    <span class="mtk-source-viewer__label">Source</span>
+    <div class="mtk-source-viewer__tabs">
+      <button class="mtk-source-viewer__tab active" data-tab="html">HTML</button>
+      <button class="mtk-source-viewer__tab" data-tab="js">JS</button>
+    </div>
+    <button class="mtk-source-viewer__copy">Copy</button>
+  </div>
+  <div class="mtk-source-viewer__pane active" data-pane="html">
+    <pre class="language-markup" style="margin:0"><code class="language-markup" id="sv-html-code"></code></pre>
+  </div>
+  <div class="mtk-source-viewer__pane" data-pane="js">
+    <pre class="language-javascript" style="margin:0"><code class="language-javascript" id="sv-js-code"></code></pre>
+  </div>
+</div>
+<script>
+(function(){
+  const tabs=document.querySelectorAll('.mtk-source-viewer__tab');
+  const panes=document.querySelectorAll('.mtk-source-viewer__pane');
+  const copyBtn=document.querySelector('.mtk-source-viewer__copy');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      panes.forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.mtk-source-viewer__pane[data-pane="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+  copyBtn.addEventListener('click',()=>{
+    const code=document.querySelector('.mtk-source-viewer__pane.active code');
+    navigator.clipboard.writeText(code.textContent).then(()=>{
+      copyBtn.textContent='Copied ✓'; copyBtn.classList.add('copied');
+      setTimeout(()=>{copyBtn.textContent='Copy';copyBtn.classList.remove('copied');},2000);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

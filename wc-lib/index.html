@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTK Web Components — Bootstrap 5 Edition</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="mtk-wc.css" />
+  <style>
+    .hero {
+      background: linear-gradient(135deg, #0a6ed1 0%, #085caf 60%, #1a1d23 100%);
+      color: white; padding: 56px 40px; margin-bottom: 40px;
+    }
+    .hero h1 { font-size: 32px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 8px; }
+    .hero p  { opacity: .8; font-size: 15px; margin-bottom: 24px; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-pill  { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+                  border-radius: 50px; padding: 4px 14px; font-size: 12px; font-weight: 500; }
+    .comp-grid  { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; padding: 0 40px 60px; }
+    .comp-card  { background: #fff; border: 1px solid #c5c8cd; border-radius: 10px; padding: 20px;
+                  text-decoration: none; color: #1a1d23; transition: all 180ms cubic-bezier(.4,0,.2,1);
+                  display: flex; flex-direction: column; gap: 8px; }
+    .comp-card:hover { border-color: #0a6ed1; box-shadow: 0 4px 20px rgba(10,110,209,.15);
+                       transform: translateY(-2px); }
+    .comp-icon  { font-size: 28px; }
+    .comp-name  { font-weight: 700; font-size: 14px; }
+    .comp-tag   { font-size: 11px; color: #6a6d75; font-family: 'IBM Plex Mono', monospace; }
+    .comp-desc  { font-size: 12px; color: #6a6d75; line-height: 1.5; }
+    .section-label { padding: 0 40px 12px; font-size: 11px; font-weight: 700; letter-spacing: .8px;
+                     text-transform: uppercase; color: #6a6d75; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>MTK Web Components</h1>
+  <p>24 real Bootstrap 5 Custom Elements — each a native <code>customElements.define()</code> registration.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">Bootstrap 5.3</span>
+    <span class="hero-pill">Custom Elements v1</span>
+    <span class="hero-pill">Zero dependencies</span>
+    <span class="hero-pill">Light DOM</span>
+    <span class="hero-pill">wc.publish events</span>
+    <span class="hero-pill">24 components</span>
+  </div>
+</div>
+
+<div class="section-label">All Components</div>
+<div class="comp-grid">
+
+  <a href="Accordion.html"    class="comp-card"><div class="comp-icon">🪗</div><div class="comp-name">Accordion</div><div class="comp-tag">&lt;mtk-accordion&gt;</div><div class="comp-desc">Collapsible panels driven by a JSON items attribute.</div></a>
+
+  <a href="Alert.html"        class="comp-card"><div class="comp-icon">🔔</div><div class="comp-name">Alert</div><div class="comp-tag">&lt;mtk-alert&gt;</div><div class="comp-desc">Dismissible inline messages with automatic icon mapping.</div></a>
+
+  <a href="Badge.html"        class="comp-card"><div class="comp-icon">🏷️</div><div class="comp-name">Badge</div><div class="comp-tag">&lt;mtk-badge&gt;</div><div class="comp-desc">Compact status labels. Supports all Bootstrap colour variants.</div></a>
+
+  <a href="Breadcrumb.html"   class="comp-card"><div class="comp-icon">🧭</div><div class="comp-name">Breadcrumb</div><div class="comp-tag">&lt;mtk-breadcrumb&gt;</div><div class="comp-desc">Navigation path from a JSON array. Configurable divider.</div></a>
+
+  <a href="Button.html"       class="comp-card"><div class="comp-icon">🖱️</div><div class="comp-name">Button</div><div class="comp-tag">&lt;mtk-button&gt;</div><div class="comp-desc">Declarative button with loading state and mtk-click event.</div></a>
+
+  <a href="ButtonGroup.html"  class="comp-card"><div class="comp-icon">🔘</div><div class="comp-name">Button Group</div><div class="comp-tag">&lt;mtk-button-group&gt;</div><div class="comp-desc">Groups related buttons including vertical orientation.</div></a>
+
+  <a href="Card.html"         class="comp-card"><div class="comp-icon">🃏</div><div class="comp-name">Card</div><div class="comp-tag">&lt;mtk-card&gt;</div><div class="comp-desc">Content container with image, title, body and footer slots.</div></a>
+
+  <a href="Carousel.html"     class="comp-card"><div class="comp-icon">🎠</div><div class="comp-name">Carousel</div><div class="comp-tag">&lt;mtk-carousel&gt;</div><div class="comp-desc">Bootstrap carousel from a JSON slides attribute.</div></a>
+
+  <a href="CloseButton.html"  class="comp-card"><div class="comp-icon">✕</div><div class="comp-name">Close Button</div><div class="comp-tag">&lt;mtk-close-button&gt;</div><div class="comp-desc">Dismiss button with hover rotation animation.</div></a>
+
+  <a href="Collapse.html"     class="comp-card"><div class="comp-icon">📂</div><div class="comp-name">Collapse</div><div class="comp-tag">&lt;mtk-collapse&gt;</div><div class="comp-desc">Toggle content visibility via Bootstrap's Collapse plugin.</div></a>
+
+  <a href="Dropdown.html"     class="comp-card"><div class="comp-icon">📋</div><div class="comp-name">Dropdown</div><div class="comp-tag">&lt;mtk-dropdown&gt;</div><div class="comp-desc">Dropdown menus with dividers, headers, split button, directions.</div></a>
+
+  <a href="ListGroup.html"    class="comp-card"><div class="comp-icon">📄</div><div class="comp-name">List Group</div><div class="comp-tag">&lt;mtk-list-group&gt;</div><div class="comp-desc">Selectable list with badges, variants, flush and numbered modes.</div></a>
+
+  <a href="Modal.html"        class="comp-card"><div class="comp-icon">🪟</div><div class="comp-name">Modal</div><div class="comp-tag">&lt;mtk-modal&gt;</div><div class="comp-desc">Dialog with sizes, centred, scrollable and fullscreen modes.</div></a>
+
+  <a href="Navbar.html"       class="comp-card"><div class="comp-icon">🗺️</div><div class="comp-name">Navbar</div><div class="comp-tag">&lt;mtk-navbar&gt;</div><div class="comp-desc">Responsive navigation bar with search. Links via JSON.</div></a>
+
+  <a href="Navs.html"         class="comp-card"><div class="comp-icon">📑</div><div class="comp-name">Navs &amp; Tabs</div><div class="comp-tag">&lt;mtk-navs&gt;</div><div class="comp-desc">Tabs, pills, underline and vertical nav with content panels.</div></a>
+
+  <a href="Offcanvas.html"    class="comp-card"><div class="comp-icon">📐</div><div class="comp-name">Offcanvas</div><div class="comp-tag">&lt;mtk-offcanvas&gt;</div><div class="comp-desc">Slide-in panel from any edge. Configurable backdrop.</div></a>
+
+  <a href="Pagination.html"   class="comp-card"><div class="comp-icon">📖</div><div class="comp-name">Pagination</div><div class="comp-tag">&lt;mtk-pagination&gt;</div><div class="comp-desc">Smart paginator with ellipsis and mtk-page event.</div></a>
+
+  <a href="Placeholder.html"  class="comp-card"><div class="comp-icon">⬜</div><div class="comp-name">Placeholder</div><div class="comp-tag">&lt;mtk-placeholder&gt;</div><div class="comp-desc">Loading skeleton screens — text lines or card template.</div></a>
+
+  <a href="Popover.html"      class="comp-card"><div class="comp-icon">💬</div><div class="comp-name">Popover</div><div class="comp-tag">&lt;mtk-popover&gt;</div><div class="comp-desc">Bootstrap popover with placement and trigger-type control.</div></a>
+
+  <a href="Progress.html"     class="comp-card"><div class="comp-icon">📊</div><div class="comp-name">Progress</div><div class="comp-tag">&lt;mtk-progress&gt;</div><div class="comp-desc">Progress bars with stacked, striped, animated and animateTo() API.</div></a>
+
+  <a href="Scrollspy.html"    class="comp-card"><div class="comp-icon">🔭</div><div class="comp-name">Scrollspy</div><div class="comp-tag">&lt;mtk-scrollspy&gt;</div><div class="comp-desc">Highlights active section in side-nav as you scroll.</div></a>
+
+  <a href="Spinner.html"      class="comp-card"><div class="comp-icon">⏳</div><div class="comp-name">Spinner</div><div class="comp-tag">&lt;mtk-spinner&gt;</div><div class="comp-desc">Border and grow spinners with show() / hide() API.</div></a>
+
+  <a href="Toast.html"        class="comp-card"><div class="comp-icon">🍞</div><div class="comp-name">Toast</div><div class="comp-tag">&lt;mtk-toast&gt;</div><div class="comp-desc">Auto-dismiss notifications via the fire() method.</div></a>
+
+  <a href="Tooltip.html"      class="comp-card"><div class="comp-icon">💡</div><div class="comp-name">Tooltip</div><div class="comp-tag">&lt;mtk-tooltip&gt;</div><div class="comp-desc">Bootstrap tooltips auto-registered on each button child.</div></a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTK WC — mtk-scrollspy</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="mtk-wc.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+</head>
+<body>
+<div class="demo-wrap">
+  <h1 class="demo-title">mtk-scrollspy</h1>
+  <p class="demo-desc">A scrollspy navigation that highlights the active section as you scroll. Wired entirely in the Custom Element's scroll handler.</p>
+
+<div class="demo-section">
+  <div class="demo-section__label">Live scrollspy</div>
+  <div class="demo-block"><mtk-scrollspy sections="[{&quot;title&quot;: &quot;Introduction&quot;, &quot;content&quot;: &quot;Web Components let you define custom HTML elements with their own behaviour. This section introduces the core concepts behind the mtk-* library.&quot;}, {&quot;title&quot;: &quot;Custom Elements&quot;, &quot;content&quot;: &quot;The Custom Elements API is the foundation of Web Components. You subclass HTMLElement, define lifecycle callbacks, and register with customElements.define().&quot;}, {&quot;title&quot;: &quot;Attributes&quot;, &quot;content&quot;: &quot;Observed attributes let your component react declaratively to HTML attribute changes. Use attributeChangedCallback to re-render when any listed attribute changes.&quot;}, {&quot;title&quot;: &quot;Events&quot;, &quot;content&quot;: &quot;All mtk-* components emit named CustomEvents that bubble. Listen with addEventListener on the element or any ancestor. wc.publish() also dispatches a global mtk:name event.&quot;}, {&quot;title&quot;: &quot;Bootstrap 5&quot;, &quot;content&quot;: &quot;Bootstrap CSS classes and JS plugins work in light DOM (no Shadow DOM needed). This gives you the full Bootstrap ecosystem without any configuration overhead.&quot;}]"></mtk-scrollspy>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<mtk-scrollspy sections="[{&quot;title&quot;: &quot;Introduction&quot;, &quot;content&quot;: &quot;Web Components let you define custom HTML elements with their own behaviour. This section introduces the core concepts behind the mtk-* library.&quot;}, {&quot;title&quot;: &quot;Custom Elements&quot;, &quot;content&quot;: &quot;The Custom Elements API is the foundation of Web Components. You subclass HTMLElement, define lifecycle callbacks, and register with customElements.define().&quot;}, {&quot;title&quot;: &quot;Attributes&quot;, &quot;content&quot;: &quot;Observed attributes let your component react declaratively to HTML attribute changes. Use attributeChangedCallback to re-render when any listed attribute changes.&quot;}, {&quot;title&quot;: &quot;Events&quot;, &quot;content&quot;: &quot;All mtk-* components emit named CustomEvents that bubble. Listen with addEventListener on the element or any ancestor. wc.publish() also dispatches a global mtk:name event.&quot;}, {&quot;title&quot;: &quot;Bootstrap 5&quot;, &quot;content&quot;: &quot;Bootstrap CSS classes and JS plugins work in light DOM (no Shadow DOM needed). This gives you the full Bootstrap ecosystem without any configuration overhead.&quot;}]"></mtk-scrollspy>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="mtk-wc.js"></script>
+
+<div class="mtk-source-viewer">
+  <div class="mtk-source-viewer__bar">
+    <span class="mtk-source-viewer__label">Source</span>
+    <div class="mtk-source-viewer__tabs">
+      <button class="mtk-source-viewer__tab active" data-tab="html">HTML</button>
+      <button class="mtk-source-viewer__tab" data-tab="js">JS</button>
+    </div>
+    <button class="mtk-source-viewer__copy">Copy</button>
+  </div>
+  <div class="mtk-source-viewer__pane active" data-pane="html">
+    <pre class="language-markup" style="margin:0"><code class="language-markup" id="sv-html-code"></code></pre>
+  </div>
+  <div class="mtk-source-viewer__pane" data-pane="js">
+    <pre class="language-javascript" style="margin:0"><code class="language-javascript" id="sv-js-code"></code></pre>
+  </div>
+</div>
+<script>
+(function(){
+  const tabs=document.querySelectorAll('.mtk-source-viewer__tab');
+  const panes=document.querySelectorAll('.mtk-source-viewer__pane');
+  const copyBtn=document.querySelector('.mtk-source-viewer__copy');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      panes.forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.mtk-source-viewer__pane[data-pane="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+  copyBtn.addEventListener('click',()=>{
+    const code=document.querySelector('.mtk-source-viewer__pane.active code');
+    navigator.clipboard.writeText(code.textContent).then(()=>{
+      copyBtn.textContent='Copied ✓'; copyBtn.classList.add('copied');
+      setTimeout(()=>{copyBtn.textContent='Copy';copyBtn.classList.remove('copied');},2000);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

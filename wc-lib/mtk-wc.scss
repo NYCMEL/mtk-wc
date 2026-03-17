@@ -1,0 +1,506 @@
+// ================================================================
+// mtk-wc.scss  —  MTK Web Components  (Bootstrap 5 Edition)
+// Custom Elements built on top of Bootstrap 5.3
+// https://github.com/NYCMEL/ui5
+// ================================================================
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+
+// ── Tokens ───────────────────────────────────────────────────────
+$primary:       #0a6ed1;
+$primary-light: #e8f4ff;
+$success:       #107e3e;
+$warning:       #e9730c;
+$error:         #bb0000;
+$text-1:        #1a1d23;
+$text-3:        #6a6d75;
+$border:        #c5c8cd;
+$bg-page:       #f2f4f7;
+$bg-sunken:     #e8eaee;
+$radius:        4px;
+$radius-lg:     8px;
+$t:             180ms cubic-bezier(.4, 0, .2, 1);
+$font-sans:     'IBM Plex Sans', system-ui, sans-serif;
+$font-mono:     'IBM Plex Mono', monospace;
+
+// ── Base ─────────────────────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: $font-sans;
+  background: $bg-page;
+  color: $text-1;
+  font-size: 14px;
+  margin: 0;
+}
+
+// ── Demo shell ───────────────────────────────────────────────────
+.demo-wrap {
+  padding: 32px;
+  max-width: 900px;
+}
+
+.demo-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &::before {
+    content: '';
+    width: 4px;
+    height: 22px;
+    background: $primary;
+    border-radius: 2px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+}
+
+.demo-desc  { font-size: 13px; color: $text-3; margin-bottom: 24px; }
+.demo-section { margin-bottom: 36px; }
+
+.demo-section__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: $text-3;
+  margin-bottom: 10px;
+}
+
+.demo-block {
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 24px;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+// ── Bootstrap colour overrides ────────────────────────────────────
+.btn-primary {
+  --bs-btn-bg: #{$primary};
+  --bs-btn-border-color: #{$primary};
+  --bs-btn-hover-bg: #085caf;
+  --bs-btn-hover-border-color: #085caf;
+}
+.btn-outline-primary {
+  --bs-btn-color: #{$primary};
+  --bs-btn-border-color: #{$primary};
+  --bs-btn-hover-bg: #{$primary};
+  --bs-btn-hover-border-color: #{$primary};
+}
+:is(.form-control, .form-select):focus {
+  border-color: $primary;
+  box-shadow: 0 0 0 3px rgba($primary, .2);
+}
+
+// ── Web Component host defaults ───────────────────────────────────
+// Each custom element displays as block by default
+:is(mtk-accordion, mtk-alert, mtk-badge, mtk-breadcrumb,
+   mtk-button, mtk-button-group, mtk-card, mtk-carousel,
+   mtk-close-button, mtk-collapse, mtk-dropdown, mtk-list-group,
+   mtk-modal, mtk-navbar, mtk-navs, mtk-offcanvas, mtk-pagination,
+   mtk-placeholder, mtk-popover, mtk-progress, mtk-scrollspy,
+   mtk-spinner, mtk-toast, mtk-tooltip) {
+  display: block;
+}
+
+// ── mtk-accordion ─────────────────────────────────────────────────
+mtk-accordion {
+  .accordion-button:not(.collapsed) {
+    background: $primary-light;
+    color: $primary;
+    box-shadow: none;
+  }
+  .accordion-button:focus {
+    box-shadow: 0 0 0 3px rgba($primary, .2);
+  }
+}
+
+// ── mtk-alert ─────────────────────────────────────────────────────
+mtk-alert {
+  .alert { font-size: 14px; }
+  .mtk-alert-dismissing {
+    transition: opacity .2s, transform .2s;
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+
+// ── mtk-badge ─────────────────────────────────────────────────────
+mtk-badge {
+  .badge-wrap { display: inline-flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .badge { font-family: $font-sans; }
+}
+
+// ── mtk-breadcrumb ────────────────────────────────────────────────
+mtk-breadcrumb {
+  .breadcrumb { margin-bottom: 0; }
+  .breadcrumb-item a { color: $primary; text-decoration: none; }
+  .breadcrumb-item a:hover { text-decoration: underline; }
+}
+
+// ── mtk-button ────────────────────────────────────────────────────
+mtk-button {
+  display: inline-block;
+
+  button {
+    font-family: $font-sans;
+    transition: transform $t, box-shadow $t;
+    &:active { transform: scale(.97); }
+  }
+}
+
+// ── mtk-button-group ─────────────────────────────────────────────
+mtk-button-group {
+  display: inline-block;
+}
+
+// ── mtk-card ──────────────────────────────────────────────────────
+mtk-card {
+  .card {
+    border-radius: $radius-lg;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    transition: box-shadow $t;
+    &:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+  }
+  .card-header { font-weight: 600; }
+}
+
+// ── mtk-carousel ─────────────────────────────────────────────────
+mtk-carousel {
+  .carousel-inner { border-radius: $radius-lg; overflow: hidden; }
+}
+
+// ── mtk-close-button ─────────────────────────────────────────────
+mtk-close-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  .btn-close {
+    transition: transform $t, opacity $t;
+    &:hover { transform: rotate(90deg); }
+  }
+}
+
+// ── mtk-collapse ─────────────────────────────────────────────────
+mtk-collapse {
+  .collapse-trigger { cursor: pointer; user-select: none; }
+}
+
+// ── mtk-dropdown ─────────────────────────────────────────────────
+mtk-dropdown {
+  display: inline-block;
+
+  .dropdown-menu {
+    border-radius: $radius-lg;
+    box-shadow: 0 4px 20px rgba(0,0,0,.12);
+    border-color: $border;
+    padding: 4px 0;
+  }
+
+  .dropdown-item {
+    font-size: 13px;
+    border-radius: $radius;
+    margin: 1px 4px;
+    padding: 8px 12px;
+    transition: background $t;
+    &:hover { background: $primary-light; color: $primary; }
+  }
+
+  .dropdown-header {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: $text-3;
+  }
+}
+
+// ── mtk-list-group ────────────────────────────────────────────────
+mtk-list-group {
+  .list-group-item {
+    font-size: 13px;
+    border-color: $border;
+    transition: background $t;
+
+    &.list-group-item-action:hover {
+      background: $primary-light;
+      color: $primary;
+    }
+
+    &.active {
+      background: $primary;
+      border-color: $primary;
+    }
+  }
+}
+
+// ── mtk-modal ─────────────────────────────────────────────────────
+mtk-modal {
+  .modal-content {
+    border-radius: $radius-lg;
+    border: none;
+    box-shadow: 0 16px 48px rgba(0,0,0,.18);
+  }
+  .modal-header { border-bottom-color: $border; }
+  .modal-footer { border-top-color: $border; }
+}
+
+// ── mtk-navbar ────────────────────────────────────────────────────
+mtk-navbar {
+  .navbar {
+    font-size: 14px;
+    box-shadow: 0 1px 0 rgba(0,0,0,.08);
+  }
+  .navbar-brand { font-weight: 700; letter-spacing: -.3px; }
+  .nav-link {
+    border-radius: $radius;
+    transition: background $t;
+    padding: 6px 12px;
+    &:hover { background: rgba(255,255,255,.1); }
+  }
+}
+
+// ── mtk-navs ──────────────────────────────────────────────────────
+mtk-navs {
+  .nav-tabs .nav-link {
+    border-radius: $radius $radius 0 0;
+    font-size: 14px;
+  }
+  .nav-pills .nav-link {
+    border-radius: 20px;
+    font-size: 13px;
+    &.active { background: $primary; }
+  }
+  .tab-content { border: 1px solid $border; border-top: none; border-radius: 0 0 $radius-lg $radius-lg; padding: 20px; }
+}
+
+// ── mtk-offcanvas ─────────────────────────────────────────────────
+mtk-offcanvas {
+  .offcanvas {
+    border: none;
+    box-shadow: 0 0 32px rgba(0,0,0,.15);
+  }
+  .offcanvas-header { border-bottom: 1px solid $border; }
+}
+
+// ── mtk-pagination ────────────────────────────────────────────────
+mtk-pagination {
+  .page-link {
+    color: $primary;
+    border-color: $border;
+    font-size: 13px;
+    transition: all $t;
+    &:hover { background: $primary-light; border-color: $primary; }
+    &:focus { box-shadow: 0 0 0 3px rgba($primary, .2); }
+  }
+  .page-item.active .page-link { background: $primary; border-color: $primary; }
+}
+
+// ── mtk-placeholder ───────────────────────────────────────────────
+mtk-placeholder {
+  .placeholder { border-radius: $radius; }
+}
+
+// ── mtk-popover ───────────────────────────────────────────────────
+mtk-popover {
+  display: inline-block;
+
+  .popover {
+    border-radius: $radius-lg;
+    box-shadow: 0 4px 20px rgba(0,0,0,.14);
+    border-color: $border;
+    font-family: $font-sans;
+    font-size: 13px;
+  }
+  .popover-header {
+    font-weight: 600;
+    border-bottom-color: $border;
+    border-radius: $radius-lg $radius-lg 0 0;
+  }
+}
+
+// ── mtk-progress ──────────────────────────────────────────────────
+mtk-progress {
+  .progress {
+    border-radius: 50px;
+    background: $bg-sunken;
+    border: 1px solid $border;
+    overflow: hidden;
+  }
+  .progress-bar {
+    border-radius: 50px;
+    transition: width .6s ease;
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+
+// ── mtk-scrollspy ─────────────────────────────────────────────────
+mtk-scrollspy {
+  .spy-nav {
+    .nav-link {
+      font-size: 13px;
+      color: $text-3;
+      border-left: 2px solid $border;
+      border-radius: 0;
+      padding: 6px 12px;
+      transition: all $t;
+      &:hover, &.active {
+        color: $primary;
+        border-left-color: $primary;
+        background: $primary-light;
+      }
+    }
+  }
+
+  .spy-content {
+    height: 240px;
+    overflow-y: scroll;
+    border: 1px solid $border;
+    border-radius: $radius-lg;
+    padding: 20px;
+    scroll-behavior: smooth;
+  }
+}
+
+// ── mtk-spinner ───────────────────────────────────────────────────
+mtk-spinner {
+  .spinner-label {
+    font-size: 12px;
+    color: $text-3;
+    margin-top: 6px;
+  }
+}
+
+// ── mtk-toast ─────────────────────────────────────────────────────
+mtk-toast {
+  .toast {
+    font-family: $font-sans;
+    font-size: 13px;
+    border-radius: $radius-lg;
+    box-shadow: 0 4px 20px rgba(0,0,0,.12);
+    border: 1px solid $border;
+  }
+  .toast-header {
+    border-radius: $radius-lg $radius-lg 0 0;
+    border-bottom-color: $border;
+    font-size: 12px;
+  }
+  .toast-container { z-index: 1100; }
+}
+
+// ── mtk-tooltip ───────────────────────────────────────────────────
+mtk-tooltip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+// ── Source Viewer ─────────────────────────────────────────────────
+.mtk-source-viewer {
+  margin: 40px 0 0;
+  border: 1px solid #282c34;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  font-family: $font-mono;
+  background: #282c34;
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    background: #21252b;
+    border-bottom: 1px solid #181a1f;
+    padding: 0 12px;
+    height: 42px;
+  }
+
+  &__label {
+    font-size: 11px;
+    color: #6a6d75;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin-right: 12px;
+    font-family: $font-sans;
+  }
+
+  &__tabs { display: flex; gap: 2px; flex: 1; }
+
+  &__tab {
+    background: none;
+    border: none;
+    color: #7f848e;
+    font-size: 12px;
+    font-family: $font-mono;
+    padding: 0 14px;
+    height: 42px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 180ms;
+    &:hover  { color: #abb2bf; }
+    &.active { color: #61afef; border-bottom-color: #61afef; }
+  }
+
+  &__copy {
+    background: #2c313a;
+    border: 1px solid #3e4451;
+    color: #7f848e;
+    font-size: 11px;
+    font-family: $font-sans;
+    padding: 4px 12px;
+    border-radius: $radius;
+    cursor: pointer;
+    transition: all 180ms;
+    &:hover  { background: #3e4451; color: #abb2bf; }
+    &.copied { color: #98c379; border-color: #98c379; }
+  }
+
+  &__pane {
+    display: none;
+    &.active { display: block; }
+
+    pre {
+      margin: 0 !important;
+      padding: 20px 24px !important;
+      overflow-x: auto;
+      max-height: 520px;
+      overflow-y: auto;
+      background: #282c34 !important;
+      border-radius: 0 !important;
+    }
+
+    code {
+      font-size: 12.5px !important;
+      line-height: 1.7 !important;
+      font-family: $font-mono !important;
+    }
+  }
+
+  // Prism One Dark
+  code[class*='language-'],
+  pre[class*='language-']             { color: #abb2bf !important; background: #282c34 !important; }
+  .token.tag, .token.keyword          { color: #e06c75 !important; font-weight: 500; }
+  .token.attr-name                    { color: #d19a66 !important; }
+  .token.attr-value, .token.string    { color: #98c379 !important; }
+  .token.comment                      { color: #7f848e !important; font-style: italic; }
+  .token.function                     { color: #61afef !important; }
+  .token.number                       { color: #d19a66 !important; }
+  .token.operator, .token.punctuation { color: #abb2bf !important; }
+  .token.property                     { color: #61afef !important; }
+  .token.selector                     { color: #e06c75 !important; }
+  .token.boolean, .token.builtin      { color: #56b6c2 !important; }
+  .token.class-name                   { color: #e5c07b !important; }
+  .token.variable                     { color: #e06c75 !important; }
+}

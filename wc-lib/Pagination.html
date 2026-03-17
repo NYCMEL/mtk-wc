@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTK WC — mtk-pagination</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="mtk-wc.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+</head>
+<body>
+<div class="demo-wrap">
+  <h1 class="demo-title">mtk-pagination</h1>
+  <p class="demo-desc">A smart paginator that calculates visible page buttons, adds ellipsis, and fires <code>mtk-page</code> events.</p>
+
+<div class="demo-section">
+  <div class="demo-section__label">Default (5 pages, page 1)</div>
+  <div class="demo-block"><mtk-pagination total="5" page="1" id="pg1"></mtk-pagination>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<mtk-pagination total="5" page="1" id="pg1"></mtk-pagination>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+
+<div class="demo-section">
+  <div class="demo-section__label">Large page count (page 7 of 20)</div>
+  <div class="demo-block"><mtk-pagination total="20" page="7" id="pg2"></mtk-pagination>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<mtk-pagination total="20" page="7" id="pg2"></mtk-pagination>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+
+<div class="demo-section">
+  <div class="demo-section__label">Sizes & alignment</div>
+  <div class="demo-block"><div class="d-flex flex-column gap-3">
+  <mtk-pagination total="5" page="3" size="sm" align="start"></mtk-pagination>
+  <mtk-pagination total="5" page="3"           align="center"></mtk-pagination>
+  <mtk-pagination total="5" page="3" size="lg" align="end"></mtk-pagination>
+</div>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<div class="d-flex flex-column gap-3">
+  <mtk-pagination total="5" page="3" size="sm" align="start"></mtk-pagination>
+  <mtk-pagination total="5" page="3"           align="center"></mtk-pagination>
+  <mtk-pagination total="5" page="3" size="lg" align="end"></mtk-pagination>
+</div>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+
+<div class="demo-section">
+  <div class="demo-section__label">Interactive</div>
+  <div class="demo-block"><div>
+  <mtk-pagination total="10" page="1" id="pg-live" align="center"></mtk-pagination>
+  <p class="text-muted small text-center mt-2" id="pg-live-state">Click a page to navigate</p>
+</div>
+<script>
+  document.getElementById('pg-live').addEventListener('mtk-page', e => {
+    document.getElementById('pg-live-state').textContent = 'Current page: ' + e.detail.page;
+  });
+</script>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<div>
+  <mtk-pagination total="10" page="1" id="pg-live" align="center"></mtk-pagination>
+  <p class="text-muted small text-center mt-2" id="pg-live-state">Click a page to navigate</p>
+</div>
+<script>
+  document.getElementById('pg-live').addEventListener('mtk-page', e => {
+    document.getElementById('pg-live-state').textContent = 'Current page: ' + e.detail.page;
+  });
+</script>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="mtk-wc.js"></script>
+
+<div class="mtk-source-viewer">
+  <div class="mtk-source-viewer__bar">
+    <span class="mtk-source-viewer__label">Source</span>
+    <div class="mtk-source-viewer__tabs">
+      <button class="mtk-source-viewer__tab active" data-tab="html">HTML</button>
+      <button class="mtk-source-viewer__tab" data-tab="js">JS</button>
+    </div>
+    <button class="mtk-source-viewer__copy">Copy</button>
+  </div>
+  <div class="mtk-source-viewer__pane active" data-pane="html">
+    <pre class="language-markup" style="margin:0"><code class="language-markup" id="sv-html-code"></code></pre>
+  </div>
+  <div class="mtk-source-viewer__pane" data-pane="js">
+    <pre class="language-javascript" style="margin:0"><code class="language-javascript" id="sv-js-code"></code></pre>
+  </div>
+</div>
+<script>
+(function(){
+  const tabs=document.querySelectorAll('.mtk-source-viewer__tab');
+  const panes=document.querySelectorAll('.mtk-source-viewer__pane');
+  const copyBtn=document.querySelector('.mtk-source-viewer__copy');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      panes.forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.mtk-source-viewer__pane[data-pane="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+  copyBtn.addEventListener('click',()=>{
+    const code=document.querySelector('.mtk-source-viewer__pane.active code');
+    navigator.clipboard.writeText(code.textContent).then(()=>{
+      copyBtn.textContent='Copied ✓'; copyBtn.classList.add('copied');
+      setTimeout(()=>{copyBtn.textContent='Copy';copyBtn.classList.remove('copied');},2000);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

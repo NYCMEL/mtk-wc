@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTK WC — mtk-accordion</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="mtk-wc.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+</head>
+<body>
+<div class="demo-wrap">
+  <h1 class="demo-title">mtk-accordion</h1>
+  <p class="demo-desc">An accordion built as a real Custom Element. Renders Bootstrap collapse panels from a JSON <code>items</code> attribute.</p>
+
+<div class="demo-section">
+  <div class="demo-section__label">Default accordion</div>
+  <div class="demo-block"><mtk-accordion id="acc-demo" items="[{&quot;title&quot;: &quot;What are web components?&quot;, &quot;body&quot;: &quot;Web Components are a set of standardised browser APIs \u2014 Custom Elements, Shadow DOM, and HTML Templates \u2014 that allow you to create reusable encapsulated elements.&quot;}, {&quot;title&quot;: &quot;How does Bootstrap 5 integrate?&quot;, &quot;body&quot;: &quot;Bootstrap's CSS utility classes and JavaScript plugins work seamlessly inside Custom Element light-DOM, giving you familiar styling without extra configuration.&quot;}, {&quot;title&quot;: &quot;Are these production-ready?&quot;, &quot;body&quot;: &quot;Yes. Each mtk-* element is a proper <code>HTMLElement</code> subclass registered with <code>customElements.define()</code>. Use them anywhere HTML is accepted.&quot;}]"></mtk-accordion>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<mtk-accordion items="[{&quot;title&quot;: &quot;What are web components?&quot;, &quot;body&quot;: &quot;Web Components are a set of standardised browser APIs \u2014 Custom Elements, Shadow DOM, and HTML Templates \u2014 that allow you to create reusable encapsulated elements.&quot;}, {&quot;title&quot;: &quot;How does Bootstrap 5 integrate?&quot;, &quot;body&quot;: &quot;Bootstrap's CSS utility classes and JavaScript plugins work seamlessly inside Custom Element light-DOM, giving you familiar styling without extra configuration.&quot;}, {&quot;title&quot;: &quot;Are these production-ready?&quot;, &quot;body&quot;: &quot;Yes. Each mtk-* element is a proper <code>HTMLElement</code> subclass registered with <code>customElements.define()</code>. Use them anywhere HTML is accepted.&quot;}]"></mtk-accordion>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = `// No extra JS needed — the component handles everything`.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+
+<div class="demo-section">
+  <div class="demo-section__label">Flush + always-open</div>
+  <div class="demo-block"><mtk-accordion flush always-open items="[{&quot;title&quot;: &quot;What are web components?&quot;, &quot;body&quot;: &quot;Web Components are a set of standardised browser APIs \u2014 Custom Elements, Shadow DOM, and HTML Templates \u2014 that allow you to create reusable encapsulated elements.&quot;}, {&quot;title&quot;: &quot;How does Bootstrap 5 integrate?&quot;, &quot;body&quot;: &quot;Bootstrap's CSS utility classes and JavaScript plugins work seamlessly inside Custom Element light-DOM, giving you familiar styling without extra configuration.&quot;}, {&quot;title&quot;: &quot;Are these production-ready?&quot;, &quot;body&quot;: &quot;Yes. Each mtk-* element is a proper <code>HTMLElement</code> subclass registered with <code>customElements.define()</code>. Use them anywhere HTML is accepted.&quot;}]"></mtk-accordion>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<mtk-accordion flush always-open items="[{&quot;title&quot;: &quot;What are web components?&quot;, &quot;body&quot;: &quot;Web Components are a set of standardised browser APIs \u2014 Custom Elements, Shadow DOM, and HTML Templates \u2014 that allow you to create reusable encapsulated elements.&quot;}, {&quot;title&quot;: &quot;How does Bootstrap 5 integrate?&quot;, &quot;body&quot;: &quot;Bootstrap's CSS utility classes and JavaScript plugins work seamlessly inside Custom Element light-DOM, giving you familiar styling without extra configuration.&quot;}, {&quot;title&quot;: &quot;Are these production-ready?&quot;, &quot;body&quot;: &quot;Yes. Each mtk-* element is a proper <code>HTMLElement</code> subclass registered with <code>customElements.define()</code>. Use them anywhere HTML is accepted.&quot;}]"></mtk-accordion>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="mtk-wc.js"></script>
+
+<div class="mtk-source-viewer">
+  <div class="mtk-source-viewer__bar">
+    <span class="mtk-source-viewer__label">Source</span>
+    <div class="mtk-source-viewer__tabs">
+      <button class="mtk-source-viewer__tab active" data-tab="html">HTML</button>
+      <button class="mtk-source-viewer__tab" data-tab="js">JS</button>
+    </div>
+    <button class="mtk-source-viewer__copy">Copy</button>
+  </div>
+  <div class="mtk-source-viewer__pane active" data-pane="html">
+    <pre class="language-markup" style="margin:0"><code class="language-markup" id="sv-html-code"></code></pre>
+  </div>
+  <div class="mtk-source-viewer__pane" data-pane="js">
+    <pre class="language-javascript" style="margin:0"><code class="language-javascript" id="sv-js-code"></code></pre>
+  </div>
+</div>
+<script>
+(function(){
+  const tabs=document.querySelectorAll('.mtk-source-viewer__tab');
+  const panes=document.querySelectorAll('.mtk-source-viewer__pane');
+  const copyBtn=document.querySelector('.mtk-source-viewer__copy');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      panes.forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.mtk-source-viewer__pane[data-pane="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+  copyBtn.addEventListener('click',()=>{
+    const code=document.querySelector('.mtk-source-viewer__pane.active code');
+    navigator.clipboard.writeText(code.textContent).then(()=>{
+      copyBtn.textContent='Copied ✓'; copyBtn.classList.add('copied');
+      setTimeout(()=>{copyBtn.textContent='Copy';copyBtn.classList.remove('copied');},2000);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

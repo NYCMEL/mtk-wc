@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTK WC — mtk-card</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="mtk-wc.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+</head>
+<body>
+<div class="demo-wrap">
+  <h1 class="demo-title">mtk-card</h1>
+  <p class="demo-desc">A flexible content container with optional image, title, subtitle, body, and footer slots.</p>
+
+<div class="demo-section">
+  <div class="demo-section__label">Standard card</div>
+  <div class="demo-block"><div class="row g-3">
+  <div class="col-md-4">
+    <mtk-card title="Sales Report" subtitle="Q4 2025"
+      body="&lt;div style=&apos;font-size:28px;font-weight:700;color:#0a6ed1&apos;&gt;$2.4M&lt;/div&gt;&lt;div class=&apos;text-muted small&apos;&gt;↑ 12% vs last quarter&lt;/div&gt;"
+      footer="&lt;button class=&apos;btn btn-sm btn-link p-0&apos;&gt;View Details →&lt;/button&gt;">
+    </mtk-card>
+  </div>
+  <div class="col-md-4">
+    <mtk-card title="Active Users" subtitle="Last 30 days"
+      body="&lt;div style=&apos;font-size:28px;font-weight:700;color:#107e3e&apos;&gt;14,382&lt;/div&gt;&lt;div class=&apos;text-muted small&apos;&gt;↑ 8% growth&lt;/div&gt;"
+      footer="&lt;button class=&apos;btn btn-sm btn-link p-0&apos;&gt;Analytics →&lt;/button&gt;">
+    </mtk-card>
+  </div>
+  <div class="col-md-4">
+    <mtk-card title="Open Issues" subtitle="Requires attention"
+      body="&lt;div style=&apos;font-size:28px;font-weight:700;color:#bb0000&apos;&gt;7&lt;/div&gt;&lt;div class=&apos;text-muted small&apos;&gt;3 critical, 4 minor&lt;/div&gt;"
+      footer="&lt;button class=&apos;btn btn-sm btn-link p-0&apos;&gt;View All →&lt;/button&gt;">
+    </mtk-card>
+  </div>
+</div>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<div class="row g-3">
+  <div class="col-md-4">
+    <mtk-card title="Sales Report" subtitle="Q4 2025"
+      body="&lt;div style=&apos;font-size:28px;font-weight:700;color:#0a6ed1&apos;&gt;$2.4M&lt;/div&gt;&lt;div class=&apos;text-muted small&apos;&gt;↑ 12% vs last quarter&lt;/div&gt;"
+      footer="&lt;button class=&apos;btn btn-sm btn-link p-0&apos;&gt;View Details →&lt;/button&gt;">
+    </mtk-card>
+  </div>
+  <div class="col-md-4">
+    <mtk-card title="Active Users" subtitle="Last 30 days"
+      body="&lt;div style=&apos;font-size:28px;font-weight:700;color:#107e3e&apos;&gt;14,382&lt;/div&gt;&lt;div class=&apos;text-muted small&apos;&gt;↑ 8% growth&lt;/div&gt;"
+      footer="&lt;button class=&apos;btn btn-sm btn-link p-0&apos;&gt;Analytics →&lt;/button&gt;">
+    </mtk-card>
+  </div>
+  <div class="col-md-4">
+    <mtk-card title="Open Issues" subtitle="Requires attention"
+      body="&lt;div style=&apos;font-size:28px;font-weight:700;color:#bb0000&apos;&gt;7&lt;/div&gt;&lt;div class=&apos;text-muted small&apos;&gt;3 critical, 4 minor&lt;/div&gt;"
+      footer="&lt;button class=&apos;btn btn-sm btn-link p-0&apos;&gt;View All →&lt;/button&gt;">
+    </mtk-card>
+  </div>
+</div>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+
+<div class="demo-section">
+  <div class="demo-section__label">Colour variants</div>
+  <div class="demo-block"><div class="row g-3">
+  <div class="col-md-3"><mtk-card variant="primary" title="Primary" body="bg-primary card."></mtk-card></div>
+  <div class="col-md-3"><mtk-card variant="success" title="Success" body="bg-success card."></mtk-card></div>
+  <div class="col-md-3"><mtk-card variant="warning" title="Warning" body="bg-warning card."></mtk-card></div>
+  <div class="col-md-3"><mtk-card variant="danger"  title="Danger"  body="bg-danger card."></mtk-card></div>
+</div>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<div class="row g-3">
+  <div class="col-md-3"><mtk-card variant="primary" title="Primary" body="bg-primary card."></mtk-card></div>
+  <div class="col-md-3"><mtk-card variant="success" title="Success" body="bg-success card."></mtk-card></div>
+  <div class="col-md-3"><mtk-card variant="warning" title="Warning" body="bg-warning card."></mtk-card></div>
+  <div class="col-md-3"><mtk-card variant="danger"  title="Danger"  body="bg-danger card."></mtk-card></div>
+</div>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+
+<div class="demo-section">
+  <div class="demo-section__label">With image</div>
+  <div class="demo-block"><div style="max-width:300px">
+  <mtk-card
+    image="https://picsum.photos/seed/mtk/640/320"
+    title="Mountain Retreat"
+    subtitle="Nature Photography"
+    body="Stunning landscapes captured in the early morning light."
+    footer="&lt;button class=&apos;btn btn-primary btn-sm&apos;&gt;View Gallery&lt;/button&gt;">
+  </mtk-card>
+</div>
+  </div>
+</div>
+<script>
+(function(){
+  const hEl = document.getElementById('sv-html-code');
+  const jEl = document.getElementById('sv-js-code');
+  if(hEl){ hEl.textContent = `<div style="max-width:300px">
+  <mtk-card
+    image="https://picsum.photos/seed/mtk/640/320"
+    title="Mountain Retreat"
+    subtitle="Nature Photography"
+    body="Stunning landscapes captured in the early morning light."
+    footer="&lt;button class=&apos;btn btn-primary btn-sm&apos;&gt;View Gallery&lt;/button&gt;">
+  </mtk-card>
+</div>`.trim(); if(window.Prism) Prism.highlightElement(hEl); }
+  if(jEl){ jEl.textContent = ``.trim(); if(window.Prism) Prism.highlightElement(jEl); }
+})();
+</script>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="mtk-wc.js"></script>
+
+<div class="mtk-source-viewer">
+  <div class="mtk-source-viewer__bar">
+    <span class="mtk-source-viewer__label">Source</span>
+    <div class="mtk-source-viewer__tabs">
+      <button class="mtk-source-viewer__tab active" data-tab="html">HTML</button>
+      <button class="mtk-source-viewer__tab" data-tab="js">JS</button>
+    </div>
+    <button class="mtk-source-viewer__copy">Copy</button>
+  </div>
+  <div class="mtk-source-viewer__pane active" data-pane="html">
+    <pre class="language-markup" style="margin:0"><code class="language-markup" id="sv-html-code"></code></pre>
+  </div>
+  <div class="mtk-source-viewer__pane" data-pane="js">
+    <pre class="language-javascript" style="margin:0"><code class="language-javascript" id="sv-js-code"></code></pre>
+  </div>
+</div>
+<script>
+(function(){
+  const tabs=document.querySelectorAll('.mtk-source-viewer__tab');
+  const panes=document.querySelectorAll('.mtk-source-viewer__pane');
+  const copyBtn=document.querySelector('.mtk-source-viewer__copy');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      panes.forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.mtk-source-viewer__pane[data-pane="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+  copyBtn.addEventListener('click',()=>{
+    const code=document.querySelector('.mtk-source-viewer__pane.active code');
+    navigator.clipboard.writeText(code.textContent).then(()=>{
+      copyBtn.textContent='Copied ✓'; copyBtn.classList.add('copied');
+      setTimeout(()=>{copyBtn.textContent='Copy';copyBtn.classList.remove('copied');},2000);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
